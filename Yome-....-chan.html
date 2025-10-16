@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Letter 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom right, #ffb6c1, #ffc0cb);
+      color: white;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      background: rgba(255, 182, 193, 0.25);
+      padding: 20px 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+    }
+
+    #text {
+      white-space: pre-wrap;
+      font-size: 18px;
+      line-height: 1.6;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+
+    button {
+      background: white;
+      color: deeppink;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: deeppink;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff69b4;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-800px) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="text"></div>
+    <button id="playBtn">🎵 Play Music</button>
+  </div>
+
+  <!-- 🎶 Nhúng điệp khúc Kho Báu – Trọng Hiếu -->
+  <iframe id="musicPlayer" width="0" height="0"
+    src="https://www.youtube.com/embed/V1Tzgdh53mA?enablejsapi=1&autoplay=0&loop=1&playlist=V1Tzgdh53mA&start=45&end=109"
+    frameborder="0"
+    allow="autoplay; encrypted-media">
+  </iframe>
+
+  <script>
+    // Hiệu ứng gõ chữ
+    const message = 
+`Mein Liebling 💖
+
+Chúc anh sinh nhật vui vẻ 🥰
+Tuổi mới luôn luôn vui vẻ, hạnh phúc và đặc biệt là phải luôn yêu thương em nhá 😀.
+Bé có điều này muốn nói với anh nè!!!
+Bé luôn tự hào về tất cả những gì anh làm cho bé.
+Bé thương anh lắm lắm – Thương anh người chẳng hoàn hảo nhất nhưng luôn dành mọi thứ tốt đẹp nhất cho bé.
+Luôn dịu dàng và chân thành nhất với bé.
+Dù mai này có ra sao, bé vẫn biết ơn vì đã gặp được anh, được anh yêu thương, nuông chiều và ủng hộ bé.
+Mong rằng dù trải qua bao năm tháng, bao vấn đề, bé và anh sẽ vẫn như ban đầu – vẫn bên nhau và yêu thương nhau như thế 🥰
+
+YÊU ANH NHIỀU NHIỀU 🥰🥰
+
+From Yome-chan with love 💌`;
+
+    let i = 0;
+    const textDiv = document.getElementById('text');
+    function typeText() {if (i < message.length) {
+        textDiv.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeText, 50);
+      }
+    }
+    typeText();
+
+    // YouTube player điều khiển phát / tạm dừng
+    const playBtn = document.getElementById('playBtn');
+    let player;
+
+    // Hàm khởi tạo API YouTube
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('musicPlayer', {
+        events: {
+          'onReady': onPlayerReady
+        }
+      });
+    }
+
+    function onPlayerReady(event) {
+      playBtn.addEventListener('click', () => {
+        if (player.getPlayerState() !== 1) {
+          player.playVideo();
+          playBtn.innerText = '⏸ Pause Music';
+        } else {
+          player.pauseVideo();
+          playBtn.innerText = '🎵 Play Music';
+        }
+      });
+    }
+
+    // Thêm API YouTube
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    // Phát nhạc khi người dùng click lần đầu (fix autoplay)
+    document.body.addEventListener('click', () => {
+      if (player && player.getPlayerState() !== 1) {
+        player.playVideo();
+        playBtn.innerText = '⏸ Pause Music';
+      }
+    }, { once: true });
+
+    // Hiệu ứng tim bay
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
